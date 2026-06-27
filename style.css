@@ -1,396 +1,1107 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
+/* ==========================================================
+   GLOBAL
+========================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
 }
 
-html {
-    scroll-behavior: smooth;
+html{
+    scroll-behavior:smooth;
 }
 
-body {
-    background: #f8f9fa;
-    overflow-x: hidden;
+body{
+    background:#f8f9fa;
+    overflow-x:hidden;
+    color:#212529;
 }
 
-/* ==================== NAVBAR ==================== */
-.custom-navbar {
-    background: rgba(8, 20, 43, 0.75) !important;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
-    padding: 12px 0;
-    transition: all 0.4s ease;
-    z-index: 1050;
-}
+:root{
 
-/* Kepekatan bertambah halus saat halaman di-scroll */
-.navbar-scrolled {
-    background: rgba(8, 20, 43, 0.95) !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-}
+    --primary:#01909E;
+    --primary-dark:#017682;
+    --dark:#08142B;
+    --white:#ffffff;
 
-.custom-navbar .nav-link {
-    transition: color 0.3s ease;
-}
-
-.custom-navbar .nav-link:hover {
-    color: #01909E !important; /* Aksen warna Toska Kustom */
 }
 
 
-/* ==================== HERO SECTION ==================== */
-.hero {
-    min-height: 100vh;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    color: white;
-    
-    /* Full Background dengan overlay warna senada tema */
-    background: 
-        linear-gradient(
-            rgba(8, 20, 43, 0.6), 
-            rgba(8, 20, 43, 0.6)
-        ),
-        url('back.logo.png');
-        
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    position: relative;
-    padding: 120px 0 80px 0;
+/* ==========================================================
+   NAVBAR
+========================================================== */
+
+.custom-navbar{
+
+    background:rgba(8,20,43,.78)!important;
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+    box-shadow:0 8px 25px rgba(0,0,0,.12);
+
+    padding:14px 0;
+
+    transition:.4s;
+
+    z-index:1050;
+
 }
 
-.hero-content {
-    z-index: 2;
-    position: relative;
+.navbar-scrolled{
+
+    background:rgba(8,20,43,.95)!important;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.25);
+
 }
 
-/* Efek Bayangan Judul Elegan */
-.text-section h1 {
-    font-size: 64px;
-    font-weight: 800;
-    line-height: 1.15;
-    text-shadow: 0 4px 15px rgba(0, 0, 0, .35);
-    letter-spacing: -1px;
+.navbar-brand img{
+
+    transition:.3s;
+
 }
 
-.text-section p {
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-    color: #f1f5f9;
+.navbar-brand:hover img{
+
+    transform:scale(1.05);
+
 }
 
-.max-w-800 {
-    max-width: 800px;
+.custom-navbar .nav-link{
+
+    color:#fff!important;
+
+    font-weight:500;
+
+    margin:0 8px;
+
+    padding:10px 14px;
+
+    border-radius:10px;
+
+    transition:.35s;
+
 }
 
+.custom-navbar .nav-link:hover{
 
-/* ==================== GLASS EFFECT ELEMENTS ==================== */
-.glass-badge {
-    background: rgba(255, 255, 255, .12);
-    border: 1px solid rgba(255, 255, 255, .2);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    padding: 10px 24px;
-    border-radius: 50px;
-    display: inline-block;
-    color: white;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
-    font-size: 15px;
-    font-weight: 500;
+    color:#fff!important;
+
+    background:rgba(1,144,158,.18);
+
 }
 
-.glass-card {
-    background: rgba(255, 255, 255, .12);
-    border: 1px solid rgba(255, 255, 255, .2);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    color: white;
-    width: 140px;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s;
+.custom-navbar .nav-link.active{
+
+    background:var(--primary);
+
+    color:#fff!important;
+
 }
 
-.glass-card:hover {
-    transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.18);
-}
+.navbar-toggler{
 
-.hero-stats h2 {
-    font-size: 2.5rem;
-    color: #01909E;
-    text-shadow: 0 0 10px rgba(1, 144, 158, 0.2);
-}
+    border:none;
 
-.hero-stats small {
-    color: #e2e8f0;
-    font-weight: 500;
-    font-size: 13px;
+    box-shadow:none!important;
+
 }
 
 
-/* ==================== TOMBOL / BUTTONS ==================== */
-.btn-success {
-    background: #01909E !important;
-    border-color: #01909E !important;
-    transition: all 0.3s ease;
+/* ==========================================================
+   HERO
+========================================================== */
+
+.hero{
+
+    min-height:100vh;
+    min-height:100dvh;
+
+    width:100%;
+
+    display:flex;
+    align-items:center;
+
+    position:relative;
+
+    overflow:hidden;
+
+    color:#fff;
+
+    background:
+    linear-gradient(
+        rgba(8,20,43,.68),
+        rgba(8,20,43,.68)
+    ),
+    url("back.logo.png");
+
+    background-repeat:no-repeat;
+    background-size:cover;
+    background-position:center center;
+
+    padding:120px 0 90px;
+
 }
 
-.btn-success:hover {
-    background: #017682 !important; /* Gradasi hover lebih gelap dari toska utama */
-    border-color: #017682 !important;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(1, 144, 158, 0.3);
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+        90deg,
+        rgba(8,20,43,.35),
+        rgba(8,20,43,.05)
+    );
+
 }
 
-.btn-outline-success {
-    color: #01909E !important;
-    border-color: #01909E !important;
-    transition: all 0.3s ease;
+.hero-content{
+
+    position:relative;
+
+    z-index:2;
+
 }
 
-.btn-outline-success:hover {
-    background: #01909E !important;
-    color: white !important;
+.max-w-800{
+
+    max-width:800px;
+
 }
 
+.text-section h1{
 
-/* ==================== SECTION LAYANAN KAMI ==================== */
-.section-title {
-    text-align: center;
-    margin-bottom: 50px;
+    font-size:64px;
+
+    font-weight:800;
+
+    line-height:1.15;
+
+    letter-spacing:-1px;
+
+    margin-bottom:20px;
+
+    text-shadow:0 5px 25px rgba(0,0,0,.45);
+
 }
 
-.section-title h2 {
-    font-weight: 700;
-    color: #08142B;
+.text-section h1 span{
+
+    color:var(--primary);
+
 }
 
-/* Kartu Layanan Terkalibrasi Proporsional Sesuai Gambar */
-.feature-card {
-    background: rgba(255, 255, 255, .85) !important;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    padding: 40px !important;
-    border-radius: 25px !important;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(8, 20, 43, 0.05) !important;
-    transition: all 0.4s ease;
-    text-align: center;
+.text-section p{
+
+    color:#edf2f7;
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    text-shadow:0 3px 12px rgba(0,0,0,.35);
+
 }
 
-.feature-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 35px rgba(8, 20, 43, 0.12) !important;
-}
+.hero-buttons{
 
-/* Ukuran Wadah Lingkaran Ikon Diperbesar */
-.feature-icon {
-    width: 100px !important;
-    height: 100px !important;
-    margin: auto;
-    margin-bottom: 25px !important;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
-    background: rgba(1, 144, 158, 0.1) !important;
-    border: 1px solid rgba(1, 144, 158, 0.15);
-}
+    margin-top:35px;
 
-/* Ukuran Utama Font Icon Diperbesar */
-.feature-icon i {
-    font-size: 45px !important;
-    color: #01909E !important;
-}
-
-.feature-card h5 {
-    font-weight: 700;
-    color: #08142B;
-    margin-bottom: 12px;
-}
-
-.feature-card p {
-    font-size: 0.95rem;
-    color: #4b5563;
-    line-height: 1.6;
-}
-
-
-/* ==================== CARDS LAIN (ARMADA, PAKET, BLOG) ==================== */
-.car-card, .package-card, .blog-card {
-    background: rgba(255, 255, 255, .85) !important;
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-radius: 25px !important;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(8, 20, 43, 0.05);
-    transition: all 0.4s ease;
-}
-
-.car-card:hover, .package-card:hover, .blog-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 35px rgba(8, 20, 43, 0.12);
-}
-
-.car-card img, .package-card img, .blog-card img {
-    width: 100%;
-    height: 240px;
-    object-fit: cover;
-}
-
-.price {
-    color: #01909E;
-    font-size: 22px;
-    font-weight: 700;
-}
-
-.text-teal-custom {
-    color: #01909E !important;
-}
-
-/* Warna Icon Global Konten Utama */
-.bi-geo-alt-fill, .bi-quote, .bi-envelope, .bi-geo-alt {
-    color: #01909E !important;
-}
-
-/* PENGECUALIAN: Icon khusus WhatsApp tetap menggunakan warna hijau asli */
-.bi-whatsapp {
-    color: #25D366 !important;
 }
 
 
-/* ==================== COMPONENTS LAIN ==================== */
-.max-w-700 {
-    max-width: 700px;
-}
+/* ==========================================================
+   GLASS BADGE
+========================================================== */
 
-.filter-dark {
-    filter: invert(1) grayscale(100);
-}
+.glass-badge{
 
+    display:inline-flex;
 
-/* ==================== FOOTER ==================== */
-footer {
-    background: #08142B; /* Biru gelap eksklusif, bukan hitam polos */
-    color: #e2e8f0;
-    padding: 70px 0 30px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-}
+    align-items:center;
 
-footer h4, footer h5 {
-    color: white;
-    font-weight: 700;
-    margin-bottom: 20px;
-}
+    gap:8px;
 
-footer p i {
-    font-size: 1.1rem;
-}
+    padding:10px 22px;
 
-.social-icon {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    width: 45px;
-    height: 45px;
-    background: rgba(255, 255, 255, .05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    color: white;
-    font-size: 20px;
-    text-decoration: none;
-    transition: .3s;
-}
+    border-radius:50px;
 
-.social-icon:hover {
-    background: #01909E;
-    color: white !important;
-    transform: translateY(-3px);
+    color:#fff;
+
+    background:rgba(255,255,255,.10);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    box-shadow:0 8px 25px rgba(0,0,0,.18);
+
+    margin-bottom:25px;
+
+    font-size:15px;
+
+    font-weight:500;
+
 }
 
 
-/* ==================== FLOATING WHATSAPP BUTTON ==================== */
-.wa-float {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    width: 65px;
-    height: 65px;
-    border-radius: 50%;
-    background: #25D366; /* Tetap Hijau WA Orisinal */
-    color: white !important;
-    font-size: 32px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-decoration: none;
-    z-index: 999;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-    transition: transform 0.3s ease;
+/* ==========================================================
+   HERO STATISTIC
+========================================================== */
+
+.hero-stats{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+    margin-top:50px;
+
 }
 
-.wa-float i {
-    color: white !important; /* Mengunci warna ikon melayang tetap putih kontras */
+.glass-card{
+
+    width:150px;
+
+    padding:22px 15px;
+
+    text-align:center;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.10);
+
+    border:1px solid rgba(255,255,255,.16);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    box-shadow:0 8px 25px rgba(0,0,0,.18);
+
+    transition:.35s;
+
 }
 
-.wa-float:hover {
-    transform: scale(1.1);
+.glass-card:hover{
+
+    transform:translateY(-8px);
+
+    background:rgba(255,255,255,.18);
+
+}
+
+.hero-stats h2{
+
+    color:var(--primary);
+
+    font-size:38px;
+
+    font-weight:700;
+
+    margin-bottom:5px;
+
+}
+
+.hero-stats small{
+
+    color:#f1f5f9;
+
+    font-size:14px;
+
 }
 
 
-/* ==================== RESPONSIVE LAYOUT ==================== */
-@media(max-width: 992px) {
-    .text-section h1 {
-        font-size: 42px;
-    }
-    .custom-navbar {
-        background: rgba(8, 20, 43, 0.95) !important; /* Ditutup lebih pekat untuk kegunaan layar seluler */
-    }
-    .hero-stats {
-        justify-content: center;
-    }
+/* ==========================================================
+   BUTTON
+========================================================== */
+
+.btn{
+
+    border-radius:12px;
+
+    padding:12px 28px;
+
+    font-weight:600;
+
+    transition:.35s;
+
 }
-/* ==================== FOOTER BOTTOM ==================== */
+
+.btn-success{
+
+    background:var(--primary)!important;
+
+    border-color:var(--primary)!important;
+
+}
+
+.btn-success:hover{
+
+    background:var(--primary-dark)!important;
+
+    border-color:var(--primary-dark)!important;
+
+    transform:translateY(-3px);
+
+    box-shadow:0 10px 25px rgba(1,144,158,.35);
+
+}
+
+.btn-outline-success{
+
+    border:2px solid var(--primary)!important;
+
+    color:var(--primary)!important;
+
+    background:transparent!important;
+
+}
+
+.btn-outline-success:hover{
+
+    background:var(--primary)!important;
+
+    color:#fff!important;
+
+    transform:translateY(-3px);
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE HERO
+========================================================== */
+
+@media(max-width:992px){
+
+.hero{
+
+    min-height:100dvh;
+
+    padding:110px 0 70px;
+
+    background-position:center;
+
+}
+
+.text-section{
+
+    text-align:center;
+
+}
+
+.text-section h1{
+
+    font-size:44px;
+
+}
+
+.text-section p{
+
+    font-size:16px;
+
+}
+
+.hero-stats{
+
+    justify-content:center;
+
+}
+
+.glass-card{
+
+    width:140px;
+
+}
+
+}
+
+
+@media(max-width:768px){
+
+.hero{
+
+    background-position:center;
+
+    background-size:cover;
+
+    padding:100px 0 60px;
+
+}
+
+.text-section h1{
+
+    font-size:36px;
+
+}
+
+.text-section p{
+
+    font-size:15px;
+
+}
+
+.glass-badge{
+
+    font-size:14px;
+
+}
+
+.glass-card{
+
+    width:120px;
+
+    padding:18px 10px;
+
+}
+
+.hero-stats h2{
+
+    font-size:30px;
+
+}
+
+}
+
+
+@media(max-width:576px){
+
+.hero{
+
+    min-height:auto;
+
+    padding:100px 0 70px;
+
+}
+
+.text-section h1{
+
+    font-size:32px;
+
+    line-height:1.25;
+
+}
+
+.hero-stats{
+
+    gap:12px;
+
+}
+
+.glass-card{
+
+    width:110px;
+
+}
+
+}
+/* ==========================================================
+   SECTION TITLE
+========================================================== */
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:40px;
+    font-weight:800;
+    color:var(--dark);
+    margin-bottom:15px;
+}
+
+.section-title p{
+    color:#6c757d;
+    max-width:650px;
+    margin:auto;
+    line-height:1.8;
+}
+
+
+/* ==========================================================
+   FEATURE CARD
+========================================================== */
+
+.feature-card{
+
+    background:rgba(255,255,255,.88);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border-radius:28px;
+
+    border:1px solid rgba(255,255,255,.55);
+
+    padding:45px 35px;
+
+    text-align:center;
+
+    box-shadow:0 12px 35px rgba(8,20,43,.06);
+
+    transition:.35s;
+
+    height:100%;
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 18px 45px rgba(8,20,43,.14);
+
+}
+
+.feature-icon{
+
+    width:95px;
+    height:95px;
+
+    margin:auto auto 25px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:rgba(1,144,158,.08);
+
+    border:1px solid rgba(1,144,158,.18);
+
+}
+
+.feature-icon i{
+
+    font-size:42px;
+    color:var(--primary);
+
+}
+
+.feature-card h5{
+
+    font-weight:700;
+    color:var(--dark);
+
+    margin-bottom:15px;
+
+}
+
+.feature-card p{
+
+    color:#6b7280;
+    line-height:1.8;
+
+}
+
+
+/* ==========================================================
+   CARD ARMADA
+========================================================== */
+
+.car-card,
+.package-card,
+.blog-card{
+
+    background:#fff;
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    border:none;
+
+    box-shadow:0 12px 30px rgba(8,20,43,.06);
+
+    transition:.35s;
+
+    height:100%;
+
+}
+
+.car-card:hover,
+.package-card:hover,
+.blog-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 20px 45px rgba(8,20,43,.14);
+
+}
+
+.car-card img,
+.package-card img,
+.blog-card img{
+
+    width:100%;
+    height:240px;
+
+    object-fit:cover;
+
+    transition:.45s;
+
+}
+
+.car-card:hover img,
+.package-card:hover img,
+.blog-card:hover img{
+
+    transform:scale(1.08);
+
+}
+
+.car-card .p-4,
+.package-card .p-4,
+.blog-card .p-4{
+
+    padding:30px!important;
+
+}
+
+.car-card h4,
+.package-card h4,
+.blog-card h4{
+
+    color:var(--dark);
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+.price{
+
+    color:var(--primary);
+
+    font-size:24px;
+
+    font-weight:700;
+
+}
+
+.text-teal-custom{
+
+    color:var(--primary)!important;
+
+}
+
+
+/* ==========================================================
+   BLOG
+========================================================== */
+
+.blog-card small{
+
+    color:var(--primary);
+    font-weight:600;
+
+}
+
+.blog-card p{
+
+    color:#6b7280;
+    line-height:1.7;
+
+}
+
+
+/* ==========================================================
+   ICON
+========================================================== */
+
+.bi-geo-alt-fill,
+.bi-envelope,
+.bi-geo-alt,
+.bi-telephone-fill,
+.bi-star-fill,
+.bi-clock-fill{
+
+    color:var(--primary)!important;
+
+}
+
+.bi-whatsapp{
+
+    color:#25D366!important;
+
+}
+
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+footer{
+
+    background:var(--dark);
+
+    color:#d1d5db;
+
+    padding:70px 0 25px;
+
+    margin-top:80px;
+
+}
+
+footer h4,
+footer h5{
+
+    color:#fff;
+
+    font-weight:700;
+
+    margin-bottom:22px;
+
+}
+
+footer p{
+
+    line-height:1.9;
+
+}
+
+footer a{
+
+    color:#d1d5db;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+footer a:hover{
+
+    color:var(--primary);
+
+}
+
+.social-icon{
+
+    width:48px;
+    height:48px;
+
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    margin-right:10px;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    color:#fff;
+
+    font-size:20px;
+
+    transition:.35s;
+
+}
+
+.social-icon:hover{
+
+    background:var(--primary);
+
+    transform:translateY(-5px);
+
+    color:#fff!important;
+
+}
+
+
+/* ==========================================================
+   FOOTER COPYRIGHT
+========================================================== */
 
 .footer-bottom{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
 
-    margin-top: 30px;
-    padding-top: 20px;
+    margin-top:45px;
 
-    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top:25px;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    text-align:center;
+
 }
 
 .copyright{
-    color: rgba(255,255,255,.75);
-    font-size: 15px;
-    margin-bottom: 8px;
+
+    color:#cbd5e1;
+
+    margin-bottom:8px;
+
 }
 
 .footer-credit{
-    color: rgba(255,255,255,.65);
-    font-size: 14px;
+
+    color:#94a3b8;
+
 }
 
 .footer-credit a{
-    color: #01909E;
-    text-decoration: none;
-    font-weight: 700;
-    transition: .3s;
+
+    color:var(--primary);
+
+    font-weight:700;
+
 }
 
 .footer-credit a:hover{
-    color: #25D366;
-    text-decoration: underline;
+
+    color:#25D366;
+
+}
+
+
+/* ==========================================================
+   FLOATING WHATSAPP
+========================================================== */
+
+.wa-float{
+
+    position:fixed;
+
+    right:25px;
+    bottom:25px;
+
+    width:65px;
+    height:65px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#25D366;
+
+    color:#fff;
+
+    text-decoration:none;
+
+    font-size:30px;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.25);
+
+    z-index:999;
+
+    transition:.35s;
+
+}
+
+.wa-float:hover{
+
+    transform:scale(1.1);
+
+}
+
+.wa-float i{
+
+    color:#fff!important;
+
+}
+
+
+/* ==========================================================
+   ANIMATION
+========================================================== */
+
+.feature-card,
+.car-card,
+.package-card,
+.blog-card{
+
+    animation:fadeUp .8s ease both;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:992px){
+
+.section-title h2{
+
+    font-size:34px;
+
+}
+
+.car-card img,
+.package-card img,
+.blog-card img{
+
+    height:220px;
+
+}
+
+footer{
+
+    text-align:center;
+
+}
+
+.social-icon{
+
+    margin-bottom:10px;
+
+}
+
+}
+
+
+@media(max-width:768px){
+
+.section-title{
+
+    margin-bottom:45px;
+
+}
+
+.section-title h2{
+
+    font-size:30px;
+
+}
+
+.feature-card{
+
+    padding:35px 25px;
+
+}
+
+.feature-icon{
+
+    width:80px;
+    height:80px;
+
+}
+
+.feature-icon i{
+
+    font-size:34px;
+
+}
+
+.car-card img,
+.package-card img,
+.blog-card img{
+
+    height:210px;
+
+}
+
+.price{
+
+    font-size:22px;
+
+}
+
+.wa-float{
+
+    width:60px;
+    height:60px;
+
+    font-size:28px;
+
+}
+
+}
+
+
+@media(max-width:576px){
+
+.section-title h2{
+
+    font-size:28px;
+
+}
+
+.section-title p{
+
+    font-size:15px;
+
+}
+
+.feature-card{
+
+    padding:30px 22px;
+
+}
+
+.car-card img,
+.package-card img,
+.blog-card img{
+
+    height:190px;
+
+}
+
+.price{
+
+    font-size:20px;
+
+}
+
+footer{
+
+    padding:55px 0 20px;
+
+}
+
+.footer-bottom{
+
+    margin-top:30px;
+
+}
+
+.social-icon{
+
+    width:42px;
+    height:42px;
+
+}
+
 }
