@@ -1,0 +1,396 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8f9fa;
+    overflow-x: hidden;
+}
+
+/* ==================== NAVBAR ==================== */
+.custom-navbar {
+    background: rgba(8, 20, 43, 0.75) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+    padding: 12px 0;
+    transition: all 0.4s ease;
+    z-index: 1050;
+}
+
+/* Kepekatan bertambah halus saat halaman di-scroll */
+.navbar-scrolled {
+    background: rgba(8, 20, 43, 0.95) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.custom-navbar .nav-link {
+    transition: color 0.3s ease;
+}
+
+.custom-navbar .nav-link:hover {
+    color: #01909E !important; /* Aksen warna Toska Kustom */
+}
+
+
+/* ==================== HERO SECTION ==================== */
+.hero {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    color: white;
+    
+    /* Full Background dengan overlay warna senada tema */
+    background: 
+        linear-gradient(
+            rgba(8, 20, 43, 0.6), 
+            rgba(8, 20, 43, 0.6)
+        ),
+        url('back.logo.png');
+        
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    position: relative;
+    padding: 120px 0 80px 0;
+}
+
+.hero-content {
+    z-index: 2;
+    position: relative;
+}
+
+/* Efek Bayangan Judul Elegan */
+.text-section h1 {
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.15;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, .35);
+    letter-spacing: -1px;
+}
+
+.text-section p {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    color: #f1f5f9;
+}
+
+.max-w-800 {
+    max-width: 800px;
+}
+
+
+/* ==================== GLASS EFFECT ELEMENTS ==================== */
+.glass-badge {
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 10px 24px;
+    border-radius: 50px;
+    display: inline-block;
+    color: white;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: white;
+    width: 140px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.hero-stats h2 {
+    font-size: 2.5rem;
+    color: #01909E;
+    text-shadow: 0 0 10px rgba(1, 144, 158, 0.2);
+}
+
+.hero-stats small {
+    color: #e2e8f0;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+
+/* ==================== TOMBOL / BUTTONS ==================== */
+.btn-success {
+    background: #01909E !important;
+    border-color: #01909E !important;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    background: #017682 !important; /* Gradasi hover lebih gelap dari toska utama */
+    border-color: #017682 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(1, 144, 158, 0.3);
+}
+
+.btn-outline-success {
+    color: #01909E !important;
+    border-color: #01909E !important;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-success:hover {
+    background: #01909E !important;
+    color: white !important;
+}
+
+
+/* ==================== SECTION LAYANAN KAMI ==================== */
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-weight: 700;
+    color: #08142B;
+}
+
+/* Kartu Layanan Terkalibrasi Proporsional Sesuai Gambar */
+.feature-card {
+    background: rgba(255, 255, 255, .85) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding: 40px !important;
+    border-radius: 25px !important;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(8, 20, 43, 0.05) !important;
+    transition: all 0.4s ease;
+    text-align: center;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(8, 20, 43, 0.12) !important;
+}
+
+/* Ukuran Wadah Lingkaran Ikon Diperbesar */
+.feature-icon {
+    width: 100px !important;
+    height: 100px !important;
+    margin: auto;
+    margin-bottom: 25px !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: rgba(1, 144, 158, 0.1) !important;
+    border: 1px solid rgba(1, 144, 158, 0.15);
+}
+
+/* Ukuran Utama Font Icon Diperbesar */
+.feature-icon i {
+    font-size: 45px !important;
+    color: #01909E !important;
+}
+
+.feature-card h5 {
+    font-weight: 700;
+    color: #08142B;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    font-size: 0.95rem;
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+
+/* ==================== CARDS LAIN (ARMADA, PAKET, BLOG) ==================== */
+.car-card, .package-card, .blog-card {
+    background: rgba(255, 255, 255, .85) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 25px !important;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(8, 20, 43, 0.05);
+    transition: all 0.4s ease;
+}
+
+.car-card:hover, .package-card:hover, .blog-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(8, 20, 43, 0.12);
+}
+
+.car-card img, .package-card img, .blog-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.price {
+    color: #01909E;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.text-teal-custom {
+    color: #01909E !important;
+}
+
+/* Warna Icon Global Konten Utama */
+.bi-geo-alt-fill, .bi-quote, .bi-envelope, .bi-geo-alt {
+    color: #01909E !important;
+}
+
+/* PENGECUALIAN: Icon khusus WhatsApp tetap menggunakan warna hijau asli */
+.bi-whatsapp {
+    color: #25D366 !important;
+}
+
+
+/* ==================== COMPONENTS LAIN ==================== */
+.max-w-700 {
+    max-width: 700px;
+}
+
+.filter-dark {
+    filter: invert(1) grayscale(100);
+}
+
+
+/* ==================== FOOTER ==================== */
+footer {
+    background: #08142B; /* Biru gelap eksklusif, bukan hitam polos */
+    color: #e2e8f0;
+    padding: 70px 0 30px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+footer h4, footer h5 {
+    color: white;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+footer p i {
+    font-size: 1.1rem;
+}
+
+.social-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.social-icon:hover {
+    background: #01909E;
+    color: white !important;
+    transform: translateY(-3px);
+}
+
+
+/* ==================== FLOATING WHATSAPP BUTTON ==================== */
+.wa-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #25D366; /* Tetap Hijau WA Orisinal */
+    color: white !important;
+    font-size: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    z-index: 999;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+.wa-float i {
+    color: white !important; /* Mengunci warna ikon melayang tetap putih kontras */
+}
+
+.wa-float:hover {
+    transform: scale(1.1);
+}
+
+
+/* ==================== RESPONSIVE LAYOUT ==================== */
+@media(max-width: 992px) {
+    .text-section h1 {
+        font-size: 42px;
+    }
+    .custom-navbar {
+        background: rgba(8, 20, 43, 0.95) !important; /* Ditutup lebih pekat untuk kegunaan layar seluler */
+    }
+    .hero-stats {
+        justify-content: center;
+    }
+}
+/* ==================== FOOTER BOTTOM ==================== */
+
+.footer-bottom{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    margin-top: 30px;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.copyright{
+    color: rgba(255,255,255,.75);
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.footer-credit{
+    color: rgba(255,255,255,.65);
+    font-size: 14px;
+}
+
+.footer-credit a{
+    color: #01909E;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.footer-credit a:hover{
+    color: #25D366;
+    text-decoration: underline;
+}
