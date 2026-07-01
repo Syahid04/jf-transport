@@ -1,3 +1,12 @@
+<?php
+// Pengaturan Koneksi Database
+$host     = "localhost";
+$username = "root";           // Ganti jika di hosting asli
+$password = "";               // Ganti jika di hosting asli
+$database = "db_jf_transport"; // Nama database Anda
+
+$koneksi = mysqli_connect($host, $username, $password, $database);
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -260,7 +269,7 @@
                     <div class="p-4">
                         <h4>Hiace Commuter</h4>
                         <div class="price">Rp1.300.000 / Hari</div>
-                        <p class="mt-2 text-muted">Kapasitas hingga 15 penumpang, andalan wisata rombongan keluarga besar.</p>
+                        <p class="mt-2 text-muted">Kapasitas hingga 13 penumpang, andalan wisata rombongan keluarga besar.</p>
                         <div class="d-flex gap-2 mt-3">
                             <button class="btn btn-outline-success w-50" data-bs-toggle="modal" data-bs-target="#modalHiaceCommuter">Detail</button>
                             <a href="https://wa.me/6285737877114?text=Halo%20JF%20Transport,%20saya%20ingin%20pesan%20Hiace%20Commuter" class="btn btn-success w-50">Pesan</a>
@@ -335,77 +344,276 @@
 
 <section id="paket" class="py-5">
     <div class="container">
-        <div class="section-title">
+        <div class="section-title text-center mb-5">
             <h2>Paket Wisata Terpopuler</h2>
-            <p class="text-muted">Liburan seru tanpa ribet, sudah termasuk mobil, driver, dan BBM</p>
+            <p class="text-muted">Liburan seru tanpa ribet, bebas pilih destinasi favoritmu di Yogyakarta & sekitarnya</p>
         </div>
+        
         <div class="row g-4">
-            <div class="col-md-4">
-                <div class="package-card h-100">
-                    <div class="badge bg-warning position-absolute m-3 text-dark fw-bold">Best Seller</div>
-                    <img src="borobudur.png" alt="Borobudur">
-                    <div class="p-4">
-                        <h5>Paket Budaya (1 Day)</h5>
-                        <small class="text-muted"><i class="bi bi-geo-alt-fill"></i> Candi Borobudur - Prambanan - Malioboro</small>
-                        <h4 class="mt-3 price">Rp650.000 <span class="fs-6 text-muted">/ paket</span></h4>
-                        <a href="https://wa.me/6285737877114?text=Saya%20tertarik%20dengan%20Paket%20Budaya" class="btn btn-outline-success w-100 mt-3">Tanya Detail Paket</a>
-                    </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="package-card h-100 border p-4 rounded-3 shadow-sm bg-white position-relative">
+                    <div class="badge bg-primary position-absolute top-0 end-0 m-3 fs-6">600k</div>
+                    <h5 class="fw-bold text-success mb-3">Paket 1</h5>
+                    <ul class="list-unstyled text-muted plan-list">
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Candi Borobudur</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Vw Borobudur</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Kopi Klothok</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Malioboro</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Pusat Oleh - Oleh</li>
+                    </ul>
+                    <a href="https://wa.me/6285737877114?text=Saya%20tertarik%20dengan%20Paket%201" class="btn btn-outline-success w-100 mt-4">Pesan Paket 1</a>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="package-card h-100">
-                    <img src="merapi.png" alt="Merapi">
-                    <div class="p-4">
-                        <h5>Paket Petualang (1 Day)</h5>
-                        <small class="text-muted"><i class="bi bi-geo-alt-fill"></i> Lava Tour Merapi - Kaliadem - Obelix Hills</small>
-                        <h4 class="mt-3 price">Rp700.000 <span class="fs-6 text-muted">/ paket</span></h4>
-                        <a href="https://wa.me/6285737877114?text=Saya%20tertarik%20dengan%20Paket%20Petualang" class="btn btn-outline-success w-100 mt-3">Tanya Detail Paket</a>
-                    </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="package-card h-100 border p-4 rounded-3 shadow-sm bg-white position-relative">
+                    <div class="badge bg-primary position-absolute top-0 end-0 m-3 fs-6">600k</div>
+                    <h5 class="fw-bold text-success mb-3">Paket 2</h5>
+                    <ul class="list-unstyled text-muted plan-list">
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Lava Tour Merapi</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Bhumi Merapi</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Candi Prambanan</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Piqnic Land</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Pusat Oleh - Oleh</li>
+                    </ul>
+                    <a href="https://wa.me/6285737877114?text=Saya%20tertarik%20dengan%20Paket%202" class="btn btn-outline-success w-100 mt-4">Pesan Paket 2</a>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="package-card h-100">
-                    <img src="gunungkidul.png " alt="Pantai">
-                    <div class="p-4">
-                        <h5>Paket Heppie Beach (1 Day)</h5>
-                        <small class="text-muted"><i class="bi bi-geo-alt-fill"></i> Pantai Indrayanti - HeHa Sky View</small>
-                        <h4 class="mt-3 price">Rp750.000 <span class="fs-6 text-muted">/ paket</span></h4>
-                        <a href="https://wa.me/6285737877114?text=Saya%20tertarik%20dengan%20Paket%20Beach" class="btn btn-outline-success w-100 mt-3">Tanya Detail Paket</a>
-                    </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="package-card h-100 border p-4 rounded-3 shadow-sm bg-white position-relative">
+                    <div class="badge bg-primary position-absolute top-0 end-0 m-3 fs-6">600k</div>
+                    <h5 class="fw-bold text-success mb-3">Paket 3</h5>
+                    <ul class="list-unstyled text-muted plan-list">
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Tamansari</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Candi Prambanan</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Tebing Breksi</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Embung G.Api Purba</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Pusat Oleh - Oleh</li>
+                    </ul>
+                    <a href="https://wa.me/6285737877114?text=Saya%20tertarik%20dengan%20Paket%203" class="btn btn-outline-success w-100 mt-4">Pesan Paket 3</a>
                 </div>
             </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="package-card h-100 border p-4 rounded-3 shadow-sm bg-white position-relative">
+                    <div class="badge bg-primary position-absolute top-0 end-0 m-3 fs-6">600k</div>
+                    <h5 class="fw-bold text-success mb-3">Paket 4</h5>
+                    <ul class="list-unstyled text-muted plan-list">
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Candi Prambanan</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Hutan Pinus</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Gumuk Pasir</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Obelix Sea View</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Pusat Oleh - Oleh</li>
+                    </ul>
+                    <a href="https://wa.me/6285737877114?text=Saya%20tertarik%20dengan%20Paket%204" class="btn btn-outline-success w-100 mt-4">Pesan Paket 4</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="package-card h-100 border p-4 rounded-3 shadow-sm bg-white position-relative">
+                    <div class="badge bg-primary position-absolute top-0 end-0 m-3 fs-6">600k</div>
+                    <h5 class="fw-bold text-success mb-3">Paket 5</h5>
+                    <ul class="list-unstyled text-muted plan-list">
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Vw Borobudur</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Ibarbo Park</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Bhumi Merapi</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Malioboro</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Pusat Oleh - Oleh</li>
+                    </ul>
+                    <a href="https://wa.me/6285737877114?text=Saya%20tertarik%20dengan%20Paket%205" class="btn btn-outline-success w-100 mt-4">Pesan Paket 5</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="package-card h-100 border p-4 rounded-3 shadow-sm bg-white position-relative">
+                    <div class="badge bg-primary position-absolute top-0 end-0 m-3 fs-6">600k</div>
+                    <h5 class="fw-bold text-success mb-3">Paket 6</h5>
+                    <ul class="list-unstyled text-muted plan-list">
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>On The Rock</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Pantai Mesra</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Puncak Segoro</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Obelix Sea View</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Pusat Oleh - Oleh</li>
+                    </ul>
+                    <a href="https://wa.me/6285737877114?text=Saya%20tertarik%20dengan%20Paket%206" class="btn btn-outline-success w-100 mt-4">Pesan Paket 6</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="package-card h-100 border p-4 rounded-3 shadow-sm bg-white position-relative">
+                    <div class="badge bg-primary position-absolute top-0 end-0 m-3 fs-6">600k</div>
+                    <h5 class="fw-bold text-success mb-3">Paket 7</h5>
+                    <ul class="list-unstyled text-muted plan-list">
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Tumpeng Menoreh</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Menoreh Dream Land</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Geblek Pari</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Malioboro</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Pusat Oleh - Oleh</li>
+                    </ul>
+                    <a href="https://wa.me/6285737877114?text=Saya%20tertarik%20dengan%20Paket%207" class="btn btn-outline-success w-100 mt-4">Pesan Paket 7</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="package-card h-100 border p-4 rounded-3 shadow-sm bg-white position-relative">
+                    <div class="badge bg-primary position-absolute top-0 end-0 m-3 fs-6">600k</div>
+                    <h5 class="fw-bold text-success mb-3">Paket 8</h5>
+                    <ul class="list-unstyled text-muted plan-list">
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Pantai Timang</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>De rocka Beach</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Gesing Wonderland</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Obelix Sea View</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Pusat Oleh - Oleh</li>
+                    </ul>
+                    <a href="https://wa.me/6285737877114?text=Saya%20tertarik%20dengan%20Paket%208" class="btn btn-outline-success w-100 mt-4">Pesan Paket 8</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="package-card h-100 border p-4 rounded-3 shadow-sm bg-white position-relative">
+                    <div class="badge bg-primary position-absolute top-0 end-0 m-3 fs-6">600k</div>
+                    <h5 class="fw-bold text-success mb-3">Paket 9</h5>
+                    <ul class="list-unstyled text-muted plan-list">
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Tamansari</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Piqnic Land</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Gumuk Pasir</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Obelix Sea View</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Pusat Oleh - Oleh</li>
+                    </ul>
+                    <a href="https://wa.me/6285737877114?text=Saya%20tertarik%20dengan%20Paket%209" class="btn btn-outline-success w-100 mt-4">Pesan Paket 9</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="package-card h-100 border p-4 rounded-3 shadow-sm bg-white position-relative">
+                    <div class="badge bg-primary position-absolute top-0 end-0 m-3 fs-6">600k</div>
+                    <h5 class="fw-bold text-success mb-3">Paket 10</h5>
+                    <ul class="list-unstyled text-muted plan-list">
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Goa Pindul</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Pantai Mesra</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Heha Ocean</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Malioboro</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Pusat Oleh - Oleh</li>
+                    </ul>
+                    <a href="https://wa.me/6285737877114?text=Saya%20tertarik%20dengan%20Paket%2010" class="btn btn-outline-success w-100 mt-4">Pesan Paket 10</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="package-card h-100 border p-4 rounded-3 shadow-sm bg-white position-relative">
+                    <div class="badge bg-danger position-absolute top-0 end-0 m-3 fs-6">1.000k</div>
+                    <h5 class="fw-bold text-danger mb-3">Dieng Trip</h5>
+                    <ul class="list-unstyled text-muted plan-list">
+                        <li><i class="bi bi-check-circle-fill text-danger me-2"></i>Sikunir Sunrise</li>
+                        <li><i class="bi bi-check-circle-fill text-danger me-2"></i>Batu Ratapan</li>
+                        <li><i class="bi bi-check-circle-fill text-danger me-2"></i>Kawah Sikidang</li>
+                        <li><i class="bi bi-check-circle-fill text-danger me-2"></i>Telaga Menjer</li>
+                        <li><i class="bi bi-check-circle-fill text-danger me-2"></i>Pusat Oleh - Oleh</li>
+                    </ul>
+                    <a href="https://wa.me/6285737877114?text=Saya%20tertarik%20dengan%20Dieng%20Trip" class="btn btn-outline-danger w-100 mt-4">Pesan Dieng Trip</a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="package-card h-100 border p-4 rounded-3 shadow-sm bg-warning-subtle position-relative">
+                    <div class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 fs-6">Custom</div>
+                    <h5 class="fw-bold text-dark mb-3">Paket by Request</h5>
+                    <ul class="list-unstyled text-dark plan-list">
+                        <li><i class="bi bi-star-fill text-warning me-2"></i>Bebas Pilih Wisata</li>
+                        <li><i class="bi bi-star-fill text-warning me-2"></i>Kids Friendly</li>
+                        <li><i class="bi bi-star-fill text-warning me-2"></i>Wisata Religi</li>
+                        <li><i class="bi bi-star-fill text-warning me-2"></i>Pantai/Alam</li>
+                    </ul>
+                    <a href="https://wa.me/6285737877114?text=Halo%20JF%20Transport,%20saya%20ingin%20request%20custom%20paket%20wisata" class="btn btn-warning w-100 mt-4 fw-bold">Hubungi Admin</a>
+                </div>
+            </div>
+
         </div>
     </div>
 </section>
 
 <section id="testimoni" class="py-5 bg-light">
     <div class="container">
-        <div class="section-title">
+        <div class="section-title text-center mb-5">
             <h2>Apa Kata Mereka?</h2>
-            <p class="text-muted">Ulasan asli dari para pelanggan setia JF Transport Jogja</p>
+            <p class="text-muted">Ulasan asli dari para pelanggan setia JF Transport Jogja yang tersimpan di sistem</p>
         </div>
-        <div id="carouselTesti" class="carousel slide max-w-700 mx-auto bg-white p-5 rounded-4 shadow-sm" data-bs-ride="carousel">
-            <div class="carousel-inner text-center">
-                <div class="carousel-item active">
-                    <i class="bi bi-quote fs-1"></i>
-                    <p class="fs-5 mt-3 text-dark">"Sangat puas dengan pelayanan JF Transport. Mobilnya bersih sekali, AC dingin. Drivernya juga ramah dan tahu banyak tempat kuliner legendaris."</p>
-                    <h6 class="fw-bold mt-4 mb-0">Rian & Keluarga</h6>
-                    <small class="text-muted">Bandung</small>
-                </div>
-                <div class="carousel-item">
-                    <i class="bi bi-quote fs-1"></i>
-                    <p class="fs-5 mt-3 text-dark">"Kemarin rental mobil untuk urusan dinas kantor selama 3 hari. Respon adminnya super cepat dan unit mobil sangat prima. Sukses terus JF Transport!"</p>
-                    <h6 class="fw-bold mt-4 mb-0">Amalia Pertiwi</h6>
-                    <small class="text-muted">Jakarta</small>
+
+        <?php if (isset($_GET['status']) && $_GET['status'] == 'sukses'): ?>
+            <div class="alert alert-success alert-dismissible fade show text-center mb-4" role="alert">
+                <strong>Terima kasih!</strong> Ulasan dan rating Anda berhasil disimpan.
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        <?php elseif (isset($_GET['status']) && $_GET['status'] == 'gagal'): ?>
+            <div class="alert alert-danger alert-dismissible fade show text-center mb-4" role="alert">
+                <strong>Gagal!</strong> Harap isi semua kolom pada form ulasan dengan lengkap.
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        <?php endif; ?>
+
+        <div class="row g-4 justify-content-center mb-5">
+            <?php
+            if ($koneksi) {
+                $ambil_data = mysqli_query($koneksi, "SELECT * FROM testimoni ORDER BY id DESC LIMIT 6");
+                if (mysqli_num_rows($ambil_data) > 0) {
+                    while($data = mysqli_fetch_array($ambil_data)) {
+                        // Mencetak jumlah karakter bintang berdasarkan isi rating (1-5)
+                        $bintang = str_repeat("⭐", $data['rating']);
+            ?>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 p-4 border rounded-3 shadow-sm bg-white">
+                                <div class="text-warning mb-2" style="letter-spacing: 2px;"><?php echo $bintang; ?></div>
+                                <p class="text-muted small italic mb-3">"<?php echo htmlspecialchars($data['komentar']); ?>"</p>
+                                <hr class="text-black-50">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="fw-bold mb-0 text-dark"><?php echo htmlspecialchars($data['nama']); ?></h6>
+                                    <span class="text-muted" style="font-size: 11px;"><?php echo date('d M Y', strtotime($data['tanggal'])); ?></span>
+                                </div>
+                            </div>
+                        </div>
+            <?php 
+                    }
+                } else {
+                    echo '<div class="col-12 text-center text-muted"><p class="fs-5">Belum ada ulasan di database. Yuk, jadi yang pertama memberikan penilaian!</p></div>';
+                }
+            } else {
+                echo '<div class="col-12 text-center text-danger"><p>Gagal terhubung ke database. Pastikan servis MySQL di XAMPP sudah di-start.</p></div>';
+            }
+            ?>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border p-4 rounded-4 shadow-sm bg-white">
+                    <h4 class="fw-bold text-center mb-4 text-dark">Berikan Penilaian Liburan Anda</h4>
+                    <form action="simpan-rating.php" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold text-secondary">Nama Lengkap</label>
+                            <input type="text" name="nama" class="form-control py-2" required placeholder="Masukkan nama Anda">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold text-secondary">Rating Layanan</label>
+                            <select name="rating" class="form-select py-2" required>
+                                <option value="5">⭐⭐⭐⭐⭐ (Sangat Puas / Rekomendasi)</option>
+                                <option value="4">⭐⭐⭐⭐ (Puas dengan Pelayanan)</option>
+                                <option value="3">⭐⭐⭐ (Cukup / Standar)</option>
+                                <option value="2">⭐⭐ (Kurang Memuaskan)</option>
+                                <option value="1">⭐ (Sangat Kecewa)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold text-secondary">Tulis Ulasan / Pengalaman</label>
+                            <textarea name="komentar" class="form-control" rows="4" required placeholder="Ceritakan keseruan perjalanan Anda bersama JF Transport Jogja..."></textarea>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button type="submit" name="submit" class="btn btn-success px-5 py-2 fw-bold w-100">Kirim Ulasan</button>
+                        </div>
+                    </form>
                 </div>
             </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#carouselTesti" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon filter-dark" aria-hidden="true"></span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carouselTesti" data-bs-slide="next">
-                <span class="carousel-control-next-icon filter-dark" aria-hidden="true"></span>
-            </button>
         </div>
+
     </div>
 </section>
 
@@ -749,7 +957,7 @@
         <img src="hiace-commuter.jpg" alt="Hiace Commuter" class="img-fluid rounded mb-3">
         <h6 class="fw-bold">Fasilitas & Spesifikasi:</h6>
         <ul class="text-muted small">
-            <li>Kapasitas: Maksimal 15 Kursi Penumpang</li>
+            <li>Kapasitas: Maksimal 13 Kursi Penumpang</li>
             <li>Fasilitas: AC Dingin Merata, Reclining Seats, Kabin Luas</li>
             <li>Sangat ideal untuk Wisata Keluarga, Gathering Kantor, atau Ziarah</li>
             <li>Layanan: Termasuk Driver Ramah + BBM</li>
